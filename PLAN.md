@@ -7,9 +7,9 @@
 
 **Team Members:** Omari, Clara, and Tas
 
-**Updated:** November 23, 2026
+**Updated:** December 7, 2026
 
-**Status:** Website implemented; testing and peer review pending.
+**Status:** Website implemented; Member 3 confirmation refinements prepared in response to peer review. Complete browser testing and reviewer retest before marking final.
 
 ## 1. Project Goal
 
@@ -371,3 +371,22 @@ AI assisted with brainstorming, organizing the project plan, documentation, codi
 All team members are responsible for understanding their contributions, reviewing the code, verifying research claims, and recording actual testing results.
 
 No unperformed tests or peer reviews are represented as completed.
+
+
+## 16. Member 3 — Peer Review Improvement (December 7, 2026)
+
+**Author:** Tas (@itssfariha-lab). **Reviewer:** Clara (@cf344).
+**Feedback source:** [Issue #7](https://github.com/cf344/is117-group-business/issues/7).
+
+Clara recommended two copy actions and clearer date/time formatting on the confirmation page. The proposed implementation adds **Copy Request ID** and **Copy Confirmation Link** controls with on-page success or failure feedback. The preferred date is shown as a full month/day/year and the preferred time uses a 12-hour clock. Stored request data, original request IDs, pending-approval status, and the browser-local privacy boundary are unchanged.
+
+### Acceptance checks (run in browser after publishing)
+
+1. Submit a fictional request, confirm the displayed date/time match the selected values, and verify that the status still says Pending Approval.
+2. Use Copy Request ID and paste into a text field; it must match the displayed ID.
+3. Use Copy Confirmation Link and paste into the address bar of the same browser; it must reopen the stored request. Check failure guidance if clipboard access is unavailable.
+4. Reload the page; request details must still be present in the same browser. Open a fabricated/missing ID URL; the copy buttons must stay hidden.
+5. Use Tab and Enter/Space to operate both buttons; check phone-width wrapping and visible focus.
+6. Ask Clara to repeat the steps and record observed results in QA.md and Issue #7 before closing the issue.
+
+This record documents the proposed change and test plan, not a claim that these browser checks or peer retest have been completed.

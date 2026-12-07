@@ -167,3 +167,10 @@ AI assisted with drafting and organizing documentation, creating initial impleme
 - [Published website](https://cf344.github.io/is117-group-business/)
 - [Pull request #1](https://github.com/cf344/is117-group-business/pull/1)
 - [Peer-review issues](https://github.com/cf344/is117-group-business/issues)
+
+
+## December 7, 2026 — Responding to confirmation-page feedback
+
+Clara's peer review in [Issue #7](https://github.com/cf344/is117-group-business/issues/7) recommended two copy actions and easier-to-read date and time details. I prepared a small, focused change to `confirmation.html` instead of changing the booking form or the shared design. The copy buttons are visible only when a saved request is successfully found, and they report whether clipboard copying succeeded. The date/time display changes, but the original stored values remain unchanged.
+
+I chose these changes because visitors may want to keep their request reference or reopen the same confirmation later. A copied link works only in the same browser profile with the original localStorage entry; it is not a shareable real salon appointment. AI assisted with the code and documentation draft. Manual browser testing and Clara's independent retest must be recorded separately after the changes are published.
