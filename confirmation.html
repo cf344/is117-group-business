@@ -103,6 +103,39 @@
       background: #dce6d7;
     }
 
+    .confirmation-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+
+    .confirmation-tools button {
+      padding: 10px 16px;
+      border: 1px solid #355d49;
+      border-radius: 8px;
+      background: #fffefa;
+      color: #355d49;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .confirmation-tools button:hover {
+      background: #dce6d7;
+    }
+
+    .confirmation-tools button:focus-visible {
+      outline: 3px solid #355d49;
+      outline-offset: 3px;
+    }
+
+    .copy-feedback {
+      min-height: 1.5em;
+      font-size: 15px !important;
+      color: #355d49;
+    }
+
     .storage-note {
       font-size: 15px !important;
       color: #657168;
@@ -234,6 +267,12 @@
 
         </dl>
 
+        <div class="confirmation-tools" aria-label="Save your demo confirmation">
+          <button type="button" id="copy-request-id">Copy Request ID</button>
+          <button type="button" id="copy-confirmation-link">Copy Confirmation Link</button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
         <p class="storage-note">
           Your appointment details are stored locally
           in this browser. You can revisit this confirmation
@@ -320,11 +359,56 @@
           document.getElementById("service")
             .textContent = request.service || "Not provided";
 
+          const formatDate = (dateString) => {
+            // Parse ISO date as local calendar parts to avoid timezone shifts.
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString || "");
+            if (!match) return dateString || "Not provided";
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+            const date = new Date(year, month - 1, day);
+            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+              return dateString;
+            }
+            return new Intl.DateTimeFormat("en-US", {
+              month: "long", day: "numeric", year: "numeric"
+            }).format(date);
+          };
+
+          const formatTime = (timeString) => {
+            const match = /^(\d{2}):(\d{2})$/.exec(timeString || "");
+            if (!match) return timeString || "Not provided";
+            const hour = Number(match[1]);
+            const minute = Number(match[2]);
+            if (hour > 23 || minute > 59) return timeString;
+            const date = new Date(2000, 0, 1, hour, minute);
+            return new Intl.DateTimeFormat("en-US", {
+              hour: "numeric", minute: "2-digit", hour12: true
+            }).format(date);
+          };
+
           document.getElementById("date")
-            .textContent = request.date || "Not provided";
+            .textContent = formatDate(request.date);
 
           document.getElementById("time")
-            .textContent = request.time || "Not provided";
+            .textContent = formatTime(request.time);
+
+          const feedback = document.getElementById("copy-feedback");
+          const copyText = async (text, label) => {
+            try {
+              await navigator.clipboard.writeText(text);
+              feedback.textContent = label + " copied to clipboard.";
+            } catch (_) {
+              // Clipboard permissions can be unavailable, particularly on file://.
+              feedback.textContent = "Couldn't copy automatically. Select and copy the " + label.toLowerCase() + " manually.";
+            }
+          };
+          document.getElementById("copy-request-id").addEventListener("click", () => {
+            copyText(id, "Request ID");
+          });
+          document.getElementById("copy-confirmation-link").addEventListener("click", () => {
+            copyText(window.location.href, "Confirmation link");
+          });
 
           details.hidden = false;
 

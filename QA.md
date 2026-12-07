@@ -135,3 +135,22 @@ This testing helped me understand why peer feedback is important. Even when a we
 ### Next Steps
 
 Ask Omari to review and retest the updated appointment form before closing Issue #3. Detailed browser, device, viewport, and commit information was not recorded during this test.
+
+
+## Member 3 — Confirmation improvement retest checklist (December 7, 2026)
+
+**Code owner:** Tas (@itssfariha-lab). **Peer reviewer:** Clara (@cf344). **Issue:** [#7](https://github.com/cf344/is117-group-business/issues/7).
+
+**Change under review:** Readable confirmation date/time; Copy Request ID; Copy Confirmation Link; status feedback. No changes to saved data or privacy scope.
+
+| Check | Expected result | Observed result |
+|---|---|---|
+| A fictional future booking | Correct service and readable date/time, Pending Approval | Pending manual verification |
+| Copy request ID | Clipboard contains exactly the visible ID | Pending manual verification |
+| Copy confirmation link | Same-browser pasted URL reopens saved request | Pending manual verification |
+| Missing ID | Error is shown; copy controls are hidden | Pending manual verification |
+| Keyboard-only operation | Both buttons can be reached and activated | Pending manual verification |
+| Phone-sized screen | Controls remain readable without overflow | Pending manual verification |
+| Clara's retest | Reviewer confirms or reports remaining issues | Pending peer retest |
+
+Record date, browser, device/viewport, specific observations, and commit/PR link after performing the tests. Do not convert the expectations above into claimed results without testing.
