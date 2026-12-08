@@ -87,6 +87,16 @@
       color: #28352d;
     }
 
+    .price-summary {
+      margin: 12px 0 18px;
+      padding: 14px 16px;
+      background: #edf2e9;
+      border-left: 4px solid #55745d;
+      border-radius: 6px;
+      color: #28352d;
+      font-weight: bold;
+    }
+
     .privacy-note {
       color: #657168;
       font-size: 15px !important;
@@ -226,6 +236,10 @@
 
       </select>
 
+      <p id="service-price" class="price-summary" role="status" aria-live="polite">
+        Choose a service to see its sample price before submitting your request.
+      </p>
+
       <!-- Appointment Date -->
 
       <label for="date">Preferred Date *</label>
@@ -350,6 +364,42 @@
     const timeInput = document.getElementById("time");
     const nameInput = document.getElementById("name");
     const errorMessage = document.getElementById("error");
+    const priceSummary = document.getElementById("service-price");
+
+    const samplePrices = {
+      "Everyday Haircut": "From $35",
+      "Layered Haircut": "From $45",
+      "Blowout": "From $35",
+      "Root Touch-Up": "From $75",
+      "Highlights": "From $170",
+      "Color Correction Consultation": "Consultation required; price quoted after review",
+      "Glow Facial — 30 Minutes": "$50",
+      "Custom Facial — 60 Minutes": "From $85",
+      "Extended Facial — 90 Minutes": "From $125",
+      "Brow Shaping": "From $20",
+      "Brow Shaping & Tint": "From $45",
+      "Classic Manicure": "From $30",
+      "Gel Manicure": "From $35",
+      "Pedicure": "From $40",
+      "Nail Art": "From $5 per nail",
+      "Classic Lash Extensions": "From $100",
+      "Volume Lash Extensions": "From $140",
+      "Lash Lift": "$65",
+      "Natural Makeup": "From $50",
+      "Soft Glam Makeup": "From $70",
+      "Special Occasion Makeup": "From $90"
+    };
+
+    function updatePriceSummary() {
+      const selectedService = serviceSelect.value;
+      if (!selectedService) {
+        priceSummary.textContent = "Choose a service to see its sample price before submitting your request.";
+        return;
+      }
+
+      const price = samplePrices[selectedService] || "Ask for a quote before requesting this service";
+      priceSummary.textContent = `${selectedService} — sample price: ${price}. Example only; not a confirmed quote.`;
+    }
 
     const BOOKING_WINDOW_DAYS = 90;
 
@@ -361,6 +411,9 @@
       );
       if (matchingOption) serviceSelect.value = matchingOption.value || matchingOption.textContent.trim();
     }
+
+    serviceSelect.addEventListener("change", updatePriceSummary);
+    updatePriceSummary();
 
     // Return a local calendar date in YYYY-MM-DD format.
     function todayLocal(daysAhead = 0) {
