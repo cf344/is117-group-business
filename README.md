@@ -16,6 +16,9 @@ This website is an educational demonstration. It does not process real payments 
 - [Published Website](https://cf344.github.io/is117-group-business/)
 - [Services and Prices](https://cf344.github.io/is117-group-business/services.html)
 - [Appointment Request Form](https://cf344.github.io/is117-group-business/booking.html)
+- [A/B Comparison Hub](https://cf344.github.io/is117-group-business/ab-test.html)
+- [Version A — Service First](https://cf344.github.io/is117-group-business/version-a.html)
+- [Version B — Quick Book](https://cf344.github.io/is117-group-business/version-b.html)
 - [GitHub Repository](https://github.com/cf344/is117-group-business)
 - [GitHub Issues](https://github.com/cf344/is117-group-business/issues)
 - [Pull Requests](https://github.com/cf344/is117-group-business/pulls)
@@ -397,7 +400,7 @@ Our group uses GitHub Issues to document peer feedback.
 
 ### Remaining Documentation
 
-- PLAN.md — User stories, essential features, alternative approaches, and observable checks.
+- [PLAN.md](PLAN.md) — Customer goal, user stories, A/B paths, team roles, AI review decisions, and checks.
 
 Audience research and persona hypotheses are included in the shared research and project documentation.
 
@@ -436,6 +439,10 @@ Our workflow includes:
 
 ### Remaining Work
 
+- [ ] Merge/publish the A/B comparison entry pages and confirm both Pages routes load.
+- [ ] Ask a student outside the team to explain Maya's task back, then try both versions without coaching.
+- [ ] Record actual comparison results, select a launch version, and make one meaningful improvement based on feedback.
+- [ ] Ask Clara to retest the confirmation-page improvement and record the result for issue #7.
 - [ ] Verify the latest published website.
 - [ ] Update design and research documentation.
 - [ ] Complete the shared project plan.

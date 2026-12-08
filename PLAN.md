@@ -9,7 +9,7 @@
 
 **Updated:** December 7, 2026
 
-**Status:** Website implemented; Member 3 confirmation refinements prepared in response to peer review. Complete browser testing and reviewer retest before marking final.
+**Status:** Existing site and confirmation improvements are implemented. A/B entry pages are prepared in branch `plan-ab-checkpoint`; publish and verify them, then record the outside-team task and confirmation-page reviewer retry before marking final.
 
 ## 1. Project Goal
 
@@ -18,6 +18,12 @@ Our goal is to develop a welcoming and easy-to-use beauty salon website that all
 The website is an educational demonstration and does not process real payments or reserve actual appointments.
 
 ## 2. Target Audience
+
+**Customer:** Maya, a fictional NJIT student with a limited budget who wants to plan a short facial around her class schedule.
+
+**Goal:** Find the 30-minute facial's sample price, request it for a future date and preferred time, and understand whether the appointment is confirmed.
+
+**Finish state:** Maya sees a saved demo request with the selected service, date, preferred time, unique request ID, and **Pending Approval** status. No real salon receives a booking.
 
 Our primary audience includes college students and young adults looking for convenient beauty services.
 
@@ -55,37 +61,53 @@ Potential limitation:
 
 - Visitors may skip important service and pricing information.
 
-### Current Design Direction
+### Comparison Plan
 
-Our website combines both approaches.
+The same task will be tried in two clickable entry paths on GitHub Pages. Version A starts at the service menu so a visitor finds the 30-minute facial and its sample price before opening the request form. Version B shows the same service and sample price on a short booking page and opens the request form with that service selected. The booking form, confirmation, local storage, brand palette, type, and wording about pending approval are shared.
 
-Visitors can browse services first or use the direct appointment request button.
-
-We chose this combined direction because different visitors may have different needs.
-
-Both navigation paths require testing before we can determine which approach is more effective.
+Both versions use the same task prompt and test browser. Record completion, time, navigation steps, price/status understanding, and points of hesitation. We have not collected outside-team results yet, so no winner is claimed.
 
 ## 4. User Stories
 
-### User Story 1 — Explore Services
+### User Story 1 — Find a Service and Price
 
-As a new visitor, I want to explore the available beauty services so that I can choose a treatment that meets my needs.
+As Maya, I want to find the 30-minute facial and its sample price so that I can decide whether it fits my budget.
 
-### User Story 2 — Understand Pricing
+**Steps:** Open Version A or B; locate the 30-minute facial; read the price label; continue to request that service.
 
-As a customer with a budget, I want to see sample prices before requesting an appointment so that I can make an informed decision.
+**Expected result:** Maya finds “Glow Facial — 30 Minutes” and the $50 sample price, with the page explaining that prices are examples.
 
-### User Story 3 — Request an Appointment
+### User Story 2 — Request a Preferred Time
 
-As a busy customer, I want to select a service, preferred date, and time so that I can request an appointment conveniently.
+As Maya, I want to request the facial for a future date and preferred time so that I can plan around classes.
 
-### User Story 4 — Review Appointment Details
+**Steps:** Choose the facial, select a date within the next 90 days, enter a preferred time and fictional contact details, and submit.
 
-As a customer submitting an appointment request, I want to see a confirmation summary and request ID so that I can verify my information.
+**Expected result:** Invalid or past dates are rejected; a valid request opens the confirmation for the chosen service and time. The time is described as a preference subject to approval.
 
-### User Story 5 — Retrieve a Saved Request
+### User Story 3 — Understand the Result
 
-As a returning visitor, I want to reopen my saved appointment confirmation so that I can review my previous request.
+As Maya, I want a clear result after submission so that I know whether a real appointment was reserved.
+
+**Steps:** Submit the valid demo request; review the confirmation message and details.
+
+**Expected result:** The page displays the request ID, service, readable date and time, and Pending Approval; it states this is a demo and no reservation was made.
+
+### User Story 4 — Retrieve the Request
+
+As Maya, I want to reload the confirmation in the same browser so that I can review the request I just made.
+
+**Steps:** Copy the confirmation link or retain the URL; reload it in the same browser profile.
+
+**Expected result:** The same request details reappear if local browser storage has not been cleared; an unknown ID shows an error without exposing details.
+
+### User Story 5 — Compare Two Paths
+
+As a project reviewer, I want to try the same customer task in both entry paths so that I can explain which path better supports finding the price and submitting a request.
+
+**Steps:** Start from the comparison hub; try the provided task in A and B without coaching; report steps, hesitation, finish state, and preference.
+
+**Expected result:** The team has comparable observations for both paths and records a launch choice based on those observations, not on an untested assumption.
 
 ## 5. Essential Features and Observable Checks
 
@@ -270,6 +292,17 @@ Each reviewer should:
 6. Retest accepted changes.
 7. Record the final result.
 
+### Build A/B ownership and review
+
+| Work item | Owner | Different reviewer | Deliverable/check |
+|---|---|---|---|
+| Version A service-first entry and price path | Omari (@ors2222) | Clara (@cf344) | Find the 30-minute facial and price, then reach the request form. |
+| Version B quick-book entry and selected-service path | Clara (@cf344) | Tas (@itssfariha-lab) | Read the same sample price, open the request form, and confirm the service is selected. |
+| Shared task hub, integration, and result log | Tas (@itssfariha-lab) | Omari (@ors2222) | Both links work; shared prompt is identical; no demo is described as a real booking. |
+| Outside-team usability attempt and retry coordination | Omari coordinates; all members observe without coaching | Student outside the team | Same student attempts the task in both versions, explains the task back first, and repeats after the selected improvement. Record their name only with permission. |
+
+Each reviewer checks the owner's work and records a result. The outside student is not coached during either attempt. Ask them to explain the customer, goal, and finish state back before starting; correct the plan if that explanation differs.
+
 ## 11. Comparing the Two Approaches
 
 Both approaches should be evaluated using the same tasks.
@@ -290,6 +323,32 @@ Request a preferred beauty service for a future date and time, then locate the a
 - Confusing instructions or controls.
 - Understanding of the pending approval status.
 - Reviewer preference and reasoning.
+
+### Clickable GitHub Pages routes (publish after review)
+
+- [A/B comparison hub](https://cf344.github.io/is117-group-business/ab-test.html) — identical customer task and links to both versions.
+- [Version A — service first](https://cf344.github.io/is117-group-business/version-a.html) — opens the service menu before the request form.
+- [Version B — quick book](https://cf344.github.io/is117-group-business/version-b.html) — displays the same sample price and opens the request form with the facial preselected.
+
+The shared booking form, confirmation page, local storage, visual identity, and pending-approval notice keep the task outcome consistent. Version A adds price discovery in the full menu; Version B puts that one price beside the direct action. These are small prototype paths, not two different booking systems.
+
+### Outside-team task script and observation record
+
+Give the participant this same prompt in both versions: “You are Maya, an NJIT student with a limited budget. Find the 30-minute facial's sample price and request it for a future date and a preferred time. Tell me when you believe you are finished.” Ask them first to explain Maya's goal and what the final screen should show. Do not point to controls or coach them. Use fictional contact data.
+
+Record version order, date, device/browser, completion, elapsed time, navigation steps, wrong turns or questions, whether they understood the sample price and pending status, and their preference with reason. Avoid collecting personal contact information. Results are pending until a real student outside the team completes both versions.
+
+**Measure:** whether the participant completes the request correctly in each version; use a phone stopwatch to record elapsed time. This one-person comparison is formative and does not establish a general customer preference.
+
+### AI review, one decision at a time
+
+| Decision reviewed | AI suggestion | Team revision/decision |
+|---|---|---|
+| Customer and research claim | Treat student preferences as proven because competitor sites show similar patterns. | Rejected the overclaim. Maya is fictional and the audience traits remain hypotheses; the outside-team task will supply usability evidence, not customer-market proof. |
+| A/B comparison | Change the whole site between versions. | Narrowed to two entry paths for one customer task while reusing the same booking and confirmation flow, so observations focus on service-first versus quick-book discovery. |
+| Request data | Add a notes field to make the form more personal. | Declined. It is outside the task and would collect extra information. Keep name/email fictional and unsaved; store only request ID, service, preferred date/time, and pending status locally. |
+
+This AI-assisted review and the revised draft decisions were recorded before implementing the two entry pages. The group should confirm the decisions together. AI did not provide participant results or choose a launch version.
 
 Results have not yet been collected.
 
