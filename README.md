@@ -19,6 +19,7 @@ This website is an educational demonstration. It does not process real payments 
 - [A/B Comparison Hub](https://cf344.github.io/is117-group-business/ab-test.html)
 - [Version A — Service First](https://cf344.github.io/is117-group-business/version-a.html)
 - [Version B — Quick Book](https://cf344.github.io/is117-group-business/version-b.html)
+- [Pricing research and proposed sample prices](PRICING_RESEARCH.md)
 - [GitHub Repository](https://github.com/cf344/is117-group-business)
 - [GitHub Issues](https://github.com/cf344/is117-group-business/issues)
 - [Pull Requests](https://github.com/cf344/is117-group-business/pulls)
@@ -46,7 +47,7 @@ Our website offers six beauty service categories:
 - Lashes
 - Makeup
 
-Sample prices are displayed where established. Services without established prices are clearly marked as "To be confirmed."
+Proposed sample prices are shown for listed services; color correction requires a consultation. These figures are educational estimates, not actual salon quotes or verified business prices. See [PRICING_RESEARCH.md](PRICING_RESEARCH.md) for local Newark reference menus and limitations.
 
 ## Main Website Features
 
@@ -397,6 +398,7 @@ Our group uses GitHub Issues to document peer feedback.
 - [DESIGN.md](DESIGN.md) — Brand identity and design decisions.
 - [QA.md](QA.md) — Quality assurance and testing record.
 - [LEARNING.md](LEARNING.md) — Omari's individual learning and project reflection.
+- [PRICING_RESEARCH.md](PRICING_RESEARCH.md) — Newark price references and proposed educational sample prices.
 
 ### Remaining Documentation
 
@@ -439,15 +441,16 @@ Our workflow includes:
 
 ### Remaining Work
 
-- [ ] Merge/publish the A/B comparison entry pages and confirm both Pages routes load.
-- [ ] Ask a student outside the team to explain Maya's task back, then try both versions without coaching.
-- [ ] Record actual comparison results, select a launch version, and make one meaningful improvement based on feedback.
-- [ ] Ask Clara to retest the confirmation-page improvement and record the result for issue #7.
+- [x] Merge the A/B comparison entry pages into `main` (PR #10).
+- [ ] Confirm GitHub Pages routes load after deployment.
+- [ ] Confirm the A/B participant was outside the team; record the task-back, test order, device/browser, and timing details.
+- [ ] Have the same participant retry Version A after the pricing improvement and record the result.
+- [ ] Ask Clara to retest the confirmation-page improvement and record the result for Issue #7.
 - [ ] Verify the latest published website.
 - [ ] Update design and research documentation.
 - [ ] Complete the shared project plan.
 - [ ] Perform individual feature testing.
-- [ ] Perform mobile and keyboard testing.
+- [x] Omari reports keyboard and phone checks on a laptop and personal phone; add device/browser details if available.
 - [ ] Complete peer review through GitHub Issues.
 - [ ] Address and retest feedback.
 - [ ] Record observed results in QA.md.

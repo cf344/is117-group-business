@@ -169,6 +169,20 @@ Record date, browser, device/viewport, specific observations, and commit/PR link
 | Phone viewport | At 375 × 812 CSS px, the Version B title and task text wrapped in the visible viewport. A full-page overflow, landscape, physical-phone, and booking-form check remain to be done. | Partial |
 | Team member device check | Omari reports checking the keyboard and phone requirements on a laptop and personal phone and says both work. Browser, OS, viewport, and specific controls were not recorded, so this is teammate-reported and not independently reproduced here. | Reported |
 | Storage and confirmation | No request was submitted in this preview, so localStorage reload and confirmation behavior were not retested in this pass. | Not run |
-| Outside-team comparison | No student outside the team has yet attempted both paths. | Pending |
+| Outside-team comparison | Omari reports that one participant completed both paths easily in about 30 seconds per version. The report did not identify the participant or confirm outside-team status, test order, device/browser, or task-back explanation. | Reported; details to confirm |
 
 Use fictional data only for any later submission. Existing form behavior says names and email are not stored; localStorage saves the request ID, service, preferred date/time, and pending status. A saved request can be found by reloading its confirmation URL in the same browser while that browser's storage remains available.
+
+## A/B participant feedback and pricing improvement (December 8, 2026)
+
+**Source:** Omari's report of one participant trying both versions. The participant's name was not recorded. Whether the participant was outside the team, the test order, browser/device, exact timings, and the requested task explanation were not recorded; confirm those details before treating the outside-team checkpoint as complete.
+
+**Observed, as reported:** The participant completed the same task in both versions, said both were easy, and took about 30 seconds per version. No difficulty was reported. This is a one-person usability observation, not proof that either version is generally faster or preferred.
+
+**Feedback:** The participant wanted prices for the other services and wanted to see the selected price while filling out the appointment request.
+
+**Decision and change:** Accepted. The services page now displays proposed sample prices for listed services and preserves a consultation step for color correction. The booking form shows the selected service's sample price before submission. Local Newark menu comparisons and the rationale for the proposed figures are recorded in [PRICING_RESEARCH.md](PRICING_RESEARCH.md). Prices are educational examples; costs and margins have not been verified.
+
+**Version choice:** Omari chooses Version A because it begins with a broader service menu and helps a budget-conscious visitor compare sample prices before requesting. Both versions had similar reported ease/time, so this is an audience-fit decision rather than a measured performance win.
+
+**Retest:** Pending. Ask the same participant to repeat Version A after the pricing change and confirm the price is visible in both the service menu and request form. Record the retry before claiming that the improvement was verified. The reported comparison details and Omari's separate keyboard/phone check are teammate-reported, not independently reproduced here.
