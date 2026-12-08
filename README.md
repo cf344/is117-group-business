@@ -475,3 +475,5 @@ Morrow Beauty Studio
 IS117 Group Business Project — NJIT
 
 2026
+
+Morrow uses the broader beauty-salon label because its concept includes hair, facials, brows, nails, lashes, and makeup. Hair is a significant menu category within that wider offering. The [U.S. Census Bureau NAICS definition for Beauty Salons](https://www.census.gov/naics/?details=812112&input=812112&year=2022) includes hair services, facials, and makeup.

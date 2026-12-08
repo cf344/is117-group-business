@@ -217,3 +217,13 @@ Use fictional data only for any later submission. Existing form behavior says na
 | Real peer retry | Student outside the team tries without coaching, records any sticking point, and repeats after the change. | Pending; do not claim Review 4 complete until recorded |
 
 Use fictional information only. Record the published URL/commit, device/browser, actual observations, and peer's retry before marking the issue complete. No automated test or human peer result is claimed in this record.
+
+## Review 4 follow-up — service menu and links (December 7, 2026)
+
+**Reviewer-reported:** The reviewer said adding multiple services works as intended. They also reported that the new hair options were visible in the booking form but missing from Services & Prices, and only Glow Facial offered a service-specific request link. This is relayed feedback; the reviewer identity and environment were not recorded, and this agent did not reproduce the multiple-service result.
+
+**Decision and local change:** Accepted both menu corrections. Services & Prices now includes the recently added cuts, grooming, braids, twists/locs, sew-in/weave, and ponytail services. Every listed service has a request link that preselects its matching option in the booking form; Color Correction is labeled as a consultation to match the form option. The broader concept remains a beauty salon, with hair services as one category alongside facials, brows, nails, lashes, and makeup.
+
+**Retest:** [Issue #14](https://github.com/cf344/is117-group-business/issues/14) records the peer report and asks for another attempt after publication. Verify a newly added hair request is preselected with its sample price, add another service and check confirmation, then try a non-hair service. Record the live URL, browser/device, and observed result. Until then, publishing and independent retest are pending.
+
+**Service scope note:** A broad beauty-salon identity does not imply every hairstyle is offered. The menu keeps a concise set of representative styles (cuts/grooming, braids, twists/locs, sew-ins/weaves, ponytails); consultation confirms stylist experience, availability, prep, supplies, and final quote before a real appointment. The prototype makes no claim about an operating salon's staff capabilities.
