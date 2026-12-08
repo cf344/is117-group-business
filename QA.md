@@ -227,3 +227,17 @@ Use fictional information only. Record the published URL/commit, device/browser,
 **Retest:** [Issue #14](https://github.com/cf344/is117-group-business/issues/14) records the peer report and asks for another attempt after publication. Verify a newly added hair request is preselected with its sample price, add another service and check confirmation, then try a non-hair service. Record the live URL, browser/device, and observed result. Until then, publishing and independent retest are pending.
 
 **Service scope note:** A broad beauty-salon identity does not imply every hairstyle is offered. The menu keeps a concise set of representative styles (cuts/grooming, braids, twists/locs, sew-ins/weaves, ponytails); consultation confirms stylist experience, availability, prep, supplies, and final quote before a real appointment. The prototype makes no claim about an operating salon's staff capabilities.
+
+## Latest published-version results (December 7, 2026)
+
+**Target:** Morrow Beauty Studio on GitHub Pages after merged PR #16: [Services & Prices](https://cf344.github.io/is117-group-business/services.html) and shared appointment flow. Reports below were relayed by Omari; browser/device models, viewport, and exact steps were not captured unless stated.
+
+| Check | Reported result | Evidence/status |
+|---|---|---|
+| Newly added hair service from menu | Reviewer says the service preselects in the Beauty Service field, its sample price is visible, and the request flow works. | Peer-reported pass; see [Issue #14](https://github.com/cf344/is117-group-business/issues/14). Reviewer identity and outside-team status not recorded. |
+| Multiple services | Reviewer says multiple services can be selected and work as intended. | Peer-reported pass. It is not separately documented whether a two-service submission was then reloaded and restored. |
+| Price visibility | Reviewer says selected-service price is visible on the latest live version. | Peer-reported pass; see [Issue #12](https://github.com/cf344/is117-group-business/issues/12). The initial report did not capture browser/device or the participant's explanation of price/status. |
+| Phone and keyboard flow | Omari reports checking the latest live site on a phone and by keyboard on a laptop; a service led to the form and a request could be completed. | Teammate-reported pass. Phone model/browser/viewport and specific keyboard sequence were not recorded. |
+| Confirmation and reference | Omari reports the submitted request remained available with a reference ID. | Teammate-reported. A reload-specific result and activation of Copy Request ID / Copy Confirmation Link were not stated. See the supplementary note on [Issue #7](https://github.com/cf344/is117-group-business/issues/7). |
+
+Issue #7 was already closed by Tas. Omari's latest report is supplementary and does not verify the two copy controls individually. Issue #12 and Issue #14 now include the latest reviewer report. Keep any check marked unverified unless someone records the actual step/result. For the Review 4 outside-team requirement, confirm the reviewer was outside the team and add available browser/device/task details before closing Issue #14.
