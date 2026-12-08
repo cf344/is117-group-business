@@ -14,11 +14,11 @@ This website is an educational demonstration. It does not process real payments 
 ## Project Links
 
 - [Published Website](https://cf344.github.io/is117-group-business/)
+- [Final Version — service first](https://cf344.github.io/is117-group-business/version-a.html)
 - [Services and Prices](https://cf344.github.io/is117-group-business/services.html)
 - [Appointment Request Form](https://cf344.github.io/is117-group-business/booking.html)
-- [A/B Comparison Hub](https://cf344.github.io/is117-group-business/ab-test.html)
-- [Version A — Service First](https://cf344.github.io/is117-group-business/version-a.html)
-- [Version B — Quick Book](https://cf344.github.io/is117-group-business/version-b.html)
+- [A/B Comparison Hub — course evidence](https://cf344.github.io/is117-group-business/ab-test.html)
+- [Version B — comparison prototype](https://cf344.github.io/is117-group-business/version-b.html)
 - [Pricing research and proposed sample prices](PRICING_RESEARCH.md)
 - [GitHub Repository](https://github.com/cf344/is117-group-business)
 - [GitHub Issues](https://github.com/cf344/is117-group-business/issues)
@@ -442,9 +442,12 @@ Our workflow includes:
 ### Remaining Work
 
 - [x] Merge the A/B comparison entry pages into `main` (PR #10).
+- [x] Merge sample service prices and the selected-service price summary (PR #11).
+- [x] Select service-first as the Final Version and default site path; keep Version B as course comparison evidence unless Professor Williams directs otherwise.
+- [ ] Investigate Final Version price visibility and retest with the participant ([Issue #12](https://github.com/cf344/is117-group-business/issues/12)).
 - [ ] Confirm GitHub Pages routes load after deployment.
 - [ ] Confirm the A/B participant was outside the team; record the task-back, test order, device/browser, and timing details.
-- [ ] Have the same participant retry Version A after the pricing improvement and record the result.
+- [ ] Investigate why the participant did not see the price in the request flow; ask them to retry the Final Version after any needed visibility improvement and record the result.
 - [ ] Ask Clara to retest the confirmation-page improvement and record the result for Issue #7.
 - [ ] Verify the latest published website.
 - [ ] Update design and research documentation.
