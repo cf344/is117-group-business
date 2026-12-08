@@ -1,12 +1,18 @@
 // Member 3: local demo request storage.
 // This is a prototype, NOT production appointment storage.
 // Do not store customer names, email addresses, or phone numbers here.
-// Clara's form can call saveSalonRequest({ service, date, time }) after validation.
+// The booking form can call saveSalonRequest({ services, date, time }) after validation.
 // Then redirect to the returned URL.
 
-function saveSalonRequest({ service, date, time }) {
-  if (![service, date, time].every(value => typeof value === 'string' && value.trim())) {
-    throw new Error('Service, preferred date, and time are required.');
+function saveSalonRequest({ services, service, date, time }) {
+  const selectedServices = Array.isArray(services) ? services : [service];
+  const normalizedServices = selectedServices
+    .filter(value => typeof value === 'string')
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  if (normalizedServices.length === 0 || ![date, time].every(value => typeof value === 'string' && value.trim())) {
+    throw new Error('At least one service, preferred date, and time are required.');
   }
   if (!globalThis.crypto || typeof globalThis.crypto.randomUUID !== 'function') {
     throw new Error('Secure request ID generation is unavailable.');
@@ -20,7 +26,14 @@ function saveSalonRequest({ service, date, time }) {
     if (!requests || Array.isArray(requests) || typeof requests !== 'object') {
       throw new Error('Saved requests are invalid.');
     }
-    requests[id] = { service: service.trim(), date: date.trim(), time: time.trim(), status: 'pending' };
+    requests[id] = {
+      services: normalizedServices,
+      // Keep the legacy field readable for older confirmation links.
+      service: normalizedServices.join(', '),
+      date: date.trim(),
+      time: time.trim(),
+      status: 'pending'
+    };
     localStorage.setItem(key, JSON.stringify(requests));
   } catch (error) {
     throw new Error('Could not save the request. Please try again.', { cause: error });
@@ -29,5 +42,5 @@ function saveSalonRequest({ service, date, time }) {
 }
 
 // Example integration (only after the form validates):
-// const nextPage = saveSalonRequest({ service, date, time });
+// const nextPage = saveSalonRequest({ services, date, time });
 // window.location.assign(nextPage);

@@ -97,6 +97,31 @@
       font-weight: bold;
     }
 
+    .additional-service-row {
+      margin-top: 14px;
+      padding: 16px;
+      background: #f5f3ed;
+      border-radius: 10px;
+    }
+
+    .booking-form .remove-service {
+      width: auto;
+      margin: 10px 0 0;
+      padding: 9px 14px;
+      background: #fffefa;
+      border: 1px solid #55745d;
+      color: #355d49;
+      font-size: 15px;
+    }
+
+    .booking-form .remove-service:hover {
+      background: #dce6d7;
+    }
+
+    .booking-form .add-service-button {
+      margin-top: 14px;
+    }
+
     .privacy-note {
       color: #657168;
       font-size: 15px !important;
@@ -172,9 +197,8 @@
     <h1>Request an Appointment</h1>
 
     <p>
-      Take a little time for yourself.
-      Select your preferred beauty service, date,
-      and time to submit an appointment request.
+      Choose one or more services for the same preferred date and time.
+      Add or remove services before submitting your demo request.
     </p>
 
     <p class="booking-notice">
@@ -195,13 +219,22 @@
 
         <option value="">Choose a service</option>
 
-        <optgroup label="Hair">
+        <optgroup label="Haircuts, Styling & Grooming">
           <option>Everyday Haircut</option>
           <option>Layered Haircut</option>
+          <option>Short or Clipper Cut</option>
+          <option>Haircut &amp; Beard Grooming</option>
           <option>Blowout</option>
           <option>Root Touch-Up</option>
           <option>Highlights</option>
           <option>Color Correction Consultation</option>
+        </optgroup>
+
+        <optgroup label="Braids, Twists & Extensions">
+          <option>Braids: Cornrows or Box Braids</option>
+          <option>Twists or Loc Styling</option>
+          <option>Sew-In or Weave Installation</option>
+          <option>Ponytail Styling</option>
         </optgroup>
 
         <optgroup label="Facials">
@@ -235,6 +268,16 @@
         </optgroup>
 
       </select>
+
+      <button type="button" id="add-service-button" class="add-service-button">
+        Add another service
+      </button>
+
+      <p class="field-help" id="service-count-help">
+        You can request up to five services in one demo request. Each uses the same preferred date and time.
+      </p>
+
+      <div id="additional-services"></div>
 
       <p id="service-price" class="price-summary" role="status" aria-live="polite">
         Choose a service to see its sample price before submitting your request.
@@ -299,7 +342,7 @@
       <p class="privacy-note">
         * Required fields.
         Demo contact information will not be saved or sent.
-        Only the selected service, preferred date, time,
+        Only the selected services, preferred date, time,
         request ID, and pending status are stored locally
         in your browser.
       </p>
@@ -365,14 +408,24 @@
     const nameInput = document.getElementById("name");
     const errorMessage = document.getElementById("error");
     const priceSummary = document.getElementById("service-price");
+    const additionalServices = document.getElementById("additional-services");
+    const addServiceButton = document.getElementById("add-service-button");
+    const MAX_SERVICES = 5;
+    let nextAdditionalServiceNumber = 2;
 
     const samplePrices = {
       "Everyday Haircut": "From $35",
       "Layered Haircut": "From $45",
+      "Short or Clipper Cut": "From $30",
+      "Haircut & Beard Grooming": "From $35",
       "Blowout": "From $35",
       "Root Touch-Up": "From $75",
       "Highlights": "From $170",
       "Color Correction Consultation": "Consultation required; price quoted after review",
+      "Braids: Cornrows or Box Braids": "Cornrows from $75; box braids from $85",
+      "Twists or Loc Styling": "Two-strand twists from $90; loc retwist from $100",
+      "Sew-In or Weave Installation": "Partial sew-in sample from $135",
+      "Ponytail Styling": "From $50",
       "Glow Facial — 30 Minutes": "$50",
       "Custom Facial — 60 Minutes": "From $85",
       "Extended Facial — 90 Minutes": "From $125",
@@ -390,15 +443,67 @@
       "Special Occasion Makeup": "From $90"
     };
 
+    function getSelectedServices() {
+      return [
+        serviceSelect.value,
+        ...Array.from(additionalServices.querySelectorAll("select"), select => select.value)
+      ].filter(Boolean);
+    }
+
     function updatePriceSummary() {
-      const selectedService = serviceSelect.value;
-      if (!selectedService) {
+      const selectedServices = getSelectedServices();
+      if (selectedServices.length === 0) {
         priceSummary.textContent = "Choose a service to see its sample price before submitting your request.";
         return;
       }
 
-      const price = samplePrices[selectedService] || "Ask for a quote before requesting this service";
-      priceSummary.textContent = `${selectedService} — sample price: ${price}. Example only; not a confirmed quote.`;
+      const priceLines = selectedServices.map(service => {
+        const price = samplePrices[service] || "Consultation needed for a sample quote";
+        return `${service}: ${price}`;
+      });
+      priceSummary.textContent = `Sample prices for your selected services — ${priceLines.join("; ")}. Examples only; not a combined quote.`;
+    }
+
+    function updateAddServiceButton() {
+      const serviceCount = 1 + additionalServices.querySelectorAll("select").length;
+      addServiceButton.disabled = serviceCount >= MAX_SERVICES;
+      addServiceButton.textContent = serviceCount >= MAX_SERVICES
+        ? "Maximum of five services reached"
+        : "Add another service";
+    }
+
+    function addAdditionalService() {
+      if (1 + additionalServices.querySelectorAll("select").length >= MAX_SERVICES) return;
+
+      const serviceNumber = nextAdditionalServiceNumber++;
+      const row = document.createElement("div");
+      row.className = "additional-service-row";
+
+      const label = document.createElement("label");
+      const selectId = `additional-service-${serviceNumber}`;
+      label.htmlFor = selectId;
+      label.textContent = `Additional Service ${serviceNumber} *`;
+
+      const select = serviceSelect.cloneNode(true);
+      select.id = selectId;
+      select.value = "";
+      select.setAttribute("aria-describedby", "service-count-help");
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "remove-service";
+      removeButton.textContent = `Remove service ${serviceNumber}`;
+      removeButton.addEventListener("click", () => {
+        row.remove();
+        updatePriceSummary();
+        updateAddServiceButton();
+      });
+
+      row.append(label, select, removeButton);
+      additionalServices.append(row);
+      select.focus();
+      updateAddServiceButton();
+      updatePriceSummary();
     }
 
     const BOOKING_WINDOW_DAYS = 90;
@@ -413,7 +518,10 @@
     }
 
     serviceSelect.addEventListener("change", updatePriceSummary);
+    additionalServices.addEventListener("change", updatePriceSummary);
+    addServiceButton.addEventListener("click", addAdditionalService);
     updatePriceSummary();
+    updateAddServiceButton();
 
     // Return a local calendar date in YYYY-MM-DD format.
     function todayLocal(daysAhead = 0) {
@@ -494,7 +602,7 @@
       // Save the request using Member 3's storage system.
       try {
         const nextPage = saveSalonRequest({
-          service: document.getElementById("service").value,
+          services: getSelectedServices(),
           date: dateInput.value,
           time: timeInput.value
         });

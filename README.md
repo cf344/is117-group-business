@@ -61,7 +61,8 @@ Proposed sample prices are shown for listed services; color correction requires 
 
 ### 2. Appointment Booking
 
-- Allows visitors to select their preferred beauty service.
+- Allows visitors to request up to five services in one appointment request.
+- Includes inclusive cuts and grooming, braids, twists, locs, sew-ins/weaves, and ponytail styling options for guests of all genders and hair textures.
 - Allows visitors to choose a preferred date and time.
 - Includes fictional name and email fields.
 - Validates required information.
@@ -71,7 +72,7 @@ Proposed sample prices are shown for listed services; color correction requires 
 ### 3. Appointment Confirmation
 
 - Generates a unique appointment request ID.
-- Displays the selected service, date, and time.
+- Displays all requested services, date, and time.
 - Clearly displays the pending approval status.
 - Saves appointment information using browser localStorage.
 - Allows saved requests to be retrieved using their confirmation URL in the same browser.
@@ -325,7 +326,7 @@ The website uses:
 The appointment storage system saves:
 
 - Unique request ID.
-- Selected service.
+- Selected services (up to five).
 - Preferred date.
 - Preferred time.
 - Pending appointment status.
@@ -356,7 +357,7 @@ The website does not use a live salon reservation system or process real payment
 ### Verification Checklist
 
 - [ ] Homepage navigation works correctly.
-- [ ] All six service categories are visible.
+- [ ] All six service categories are visible, including the expanded hair services.
 - [ ] Service links open the correct sections.
 - [ ] Appointment buttons open the booking form.
 - [ ] Required fields reject empty submissions.

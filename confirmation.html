@@ -253,7 +253,7 @@
           <dt>Request ID</dt>
           <dd id="requestId"></dd>
 
-          <dt>Selected Service</dt>
+          <dt>Requested Services</dt>
           <dd id="service"></dd>
 
           <dt>Preferred Date</dt>
@@ -356,8 +356,13 @@
           document.getElementById("requestId")
             .textContent = id;
 
+          const requestedServices = Array.isArray(request.services)
+            ? request.services
+            : (request.service ? [request.service] : []);
           document.getElementById("service")
-            .textContent = request.service || "Not provided";
+            .textContent = requestedServices.length
+              ? requestedServices.join("; ")
+              : "Not provided";
 
           const formatDate = (dateString) => {
             // Parse ISO date as local calendar parts to avoid timezone shifts.
