@@ -271,3 +271,9 @@ AI assisted with organizing this integration update and connecting existing rese
 The original research observations have been preserved.
 
 No unperformed tests, customer interviews, or peer reviews are represented as completed.
+
+### Business category check — beauty salon vs. hair salon
+
+Morrow is designed as a broad beauty salon/studio rather than a hair-only salon: the planned menu spans hair, facials, brows, nails, lashes, and makeup. The U.S. Census Bureau's [2022 NAICS definition for Beauty Salons (812112)](https://www.census.gov/naics/?details=812112&input=812112&year=2022) includes hair cutting/coloring/styling, facials, and nonpermanent makeup as beauty-salon activities. That supports the broad label for this project concept. Hair remains a significant service category; the site should label it clearly while retaining the overall beauty-studio positioning. Actual regulatory classification for a real business would depend on its activities and applicable local requirements.
+
+This broader business category does not mean every hairstyle is offered. The prototype lists a compact set of representative options, with consultation required to confirm stylist experience, availability, preparation, supplies, and final quote.
