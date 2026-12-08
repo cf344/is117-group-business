@@ -23,7 +23,7 @@ The website is an educational demonstration and does not process real payments o
 
 **Goal:** Find the 30-minute facial's sample price, request it for a future date and preferred time, and understand whether the appointment is confirmed.
 
-**Finish state:** Maya sees a saved demo request with the selected service, date, preferred time, unique request ID, and **Pending Approval** status. No real salon receives a booking.
+**Finish state:** Maya sees a saved demo request with one or more requested services, preferred date and time, unique request ID, and **Pending Approval** status. No real salon receives a booking.
 
 Our primary audience includes college students and young adults looking for convenient beauty services.
 
@@ -81,9 +81,9 @@ As Maya, I want to find the 30-minute facial and its sample price so that I can 
 
 As Maya, I want to request the facial for a future date and preferred time so that I can plan around classes.
 
-**Steps:** Choose the facial, select a date within the next 90 days, enter a preferred time and fictional contact details, and submit.
+**Steps:** Choose the 30-minute facial (and optionally another service), review each displayed sample price, select a date within the next 90 days, enter a preferred time and fictional contact details, and submit.
 
-**Expected result:** Invalid or past dates are rejected; a valid request opens the confirmation for the chosen service and time. The time is described as a preference subject to approval.
+**Expected result:** Invalid or past dates are rejected; a valid request opens a confirmation listing every selected service and the preferred time. The time is described as a preference subject to approval.
 
 ### User Story 3 — Understand the Result
 
@@ -91,7 +91,7 @@ As Maya, I want a clear result after submission so that I know whether a real ap
 
 **Steps:** Submit the valid demo request; review the confirmation message and details.
 
-**Expected result:** The page displays the request ID, service, readable date and time, and Pending Approval; it states this is a demo and no reservation was made.
+**Expected result:** The page displays the request ID, requested services, readable date and time, and Pending Approval; it states this is a demo and no reservation was made.
 
 ### User Story 4 — Retrieve the Request
 
@@ -115,9 +115,11 @@ As a project reviewer, I want to try the same customer task in both entry paths 
 |---|---|---|
 | Homepage | All six service categories are visible and navigation links work. | Omari |
 | Services and pricing | Visitors can find a service description and its sample price or unconfirmed pricing label. | Omari |
-| Appointment form | Visitors can select a service, future date, and preferred time. | Clara |
+| Inclusive hair menu | Hair options are grouped by technique and style for all guests, without sorting services by race or gender. | Omari; Clara reviews |
+| Multiple-service request | Visitors can add/remove up to five services and see each sample price before submitting. | Omari; Tas reviews |
+| Appointment form | Visitors can select one or more services, a future date, and a preferred time. | Clara |
 | Form validation | Empty fields, invalid emails, and past appointment dates or times are rejected. | Clara |
-| Confirmation page | The displayed service, date, and time match the submitted information. | Tas |
+| Confirmation page | All displayed services, date, and time match the submitted information. | Tas |
 | Unique request ID | Two separate appointment requests generate different IDs. | Tas |
 | Browser storage | A saved appointment can be retrieved after reopening its confirmation URL in the same browser. | Tas |
 | Responsive design | Pages remain readable and usable on desktop and mobile devices. | All members |
@@ -192,7 +194,7 @@ Browser localStorage is used to save demo appointment requests.
 The saved information includes:
 
 - Unique appointment request ID.
-- Selected service.
+- Selected services (up to five).
 - Preferred appointment date.
 - Preferred appointment time.
 - Pending appointment status.
@@ -359,8 +361,9 @@ Record version order, date, device/browser, completion, elapsed time, navigation
 |---|---|---|
 | Customer and research claim | Treat student preferences as proven because competitor sites show similar patterns. | Rejected the overclaim. Maya is fictional and the audience traits remain hypotheses; the outside-team task will supply usability evidence, not customer-market proof. |
 | A/B comparison | Change the whole site between versions. | Narrowed to two entry paths for one customer task while reusing the same booking and confirmation flow, so observations focus on service-first versus quick-book discovery. |
-| Request data | Add a notes field to make the form more personal. | Declined. It is outside the task and would collect extra information. Keep name/email fictional and unsaved; store only request ID, service, preferred date/time, and pending status locally. |
+| Request data | Add a notes field to make the form more personal. | Declined. It is outside the task and would collect extra information. Keep name/email fictional and unsaved; store only request ID, selected service names, preferred date/time, and pending status locally. |
 | Service-price feedback | Fill every unlabeled service price with a firm quote. | Accepted with limits. Add proposed sample starting prices informed by local menus, keep consultation-dependent work unquoted, label all amounts as classroom examples, show the selected service's amount before submission, and document that costs/margins are unverified. |
+| Inclusive menu and combined requests | Group services by race or gender and require one request per service. | Revised: organize hair options by technique (cuts/grooming, braids, twists/locs, sew-ins/weaves, ponytails); welcome all guests; allow up to five service selections in one demo request and show a separate sample price for each. Final fit, supplies, and quote remain consultation-dependent. |
 
 This AI-assisted review and the revisions were read and revised by the team. AI did not provide participant results or choose the launch path; Omari selected the service-first path based on the reported comparison and audience fit.
 
@@ -461,3 +464,7 @@ Clara recommended two copy actions and clearer date/time formatting on the confi
 6. Ask Clara to repeat the steps and record observed results in QA.md and Issue #7 before closing the issue.
 
 This record documents the proposed change and test plan, not a claim that these browser checks or peer retest have been completed.
+
+### Review 4 improvement record
+
+Omari relayed feedback to add multiple services to one request and expand Morrow's inclusive hair menu. The team accepted it: organize services by technique rather than race/gender, allow up to five services with individual sample prices and one shared date/time, and retain consultation caveats. See [Issue #14](https://github.com/cf344/is117-group-business/issues/14) and the pending-vs-observed checklist in [QA.md](QA.md). Implementation is on branch improve-inclusive-services; keyboard, phone, reload, multi-service, and real outside-team peer retry checks are pending on the published update. The selected prices remain unvalidated classroom examples documented in [PRICING_RESEARCH.md](PRICING_RESEARCH.md).

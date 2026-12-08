@@ -196,3 +196,24 @@ Use fictional data only for any later submission. Existing form behavior says na
 **Decision:** Keep the price-visibility feedback open for investigation. The published booking-form source includes a selected-service summary intended to show the sample price before submission. The participant's comment means we need to verify the live flow and discover whether the price was absent, overlooked, or not prominent enough; do not claim the issue is resolved based only on code inspection.
 
 **Retest steps:** Open the Final Version; browse to Maya's 30-minute facial; follow its request link; verify the facial is selected and the sample price is immediately visible near the service control; ask the same participant to complete the request without coaching and explain the price/status. Use fictional details only. Record date, browser/device, what the participant saw, any hesitation, result, and commit/PR. If the price is not noticed, improve its placement/wording and ask the participant to retry. No name or personal contact data is needed.
+
+## Review 4 — inclusive service menu and multi-service requests (December 7, 2026)
+
+**Feedback source:** Omari relayed the reviewer's feedback. The reviewer found Maya's listing easily and reported no confusion; they suggested adding multiple services to one request and broadening the service menu inclusively. Reviewer name, team status, test environment, and date are not recorded here.
+
+**Issue:** [#14 — Review 4: inclusive hair services and multi-service appointment requests](https://github.com/cf344/is117-group-business/issues/14).
+
+**Decision:** Accepted. Services are grouped by technique/style rather than race or gender. The compact additions include short/clipper cuts and beard grooming, braids/cornrows/box braids, twists/loc styling, sew-in/weave installation, and ponytail styling. A request can list up to five services with a separate proposed sample price for each and one shared preferred date/time. Prices are classroom examples informed by public Newark menus, not approved quotes or validated costs. Consultation confirms stylist fit, supplies, timing, and final quote.
+
+**Implementation location:** Branch `improve-inclusive-services`. Updated `services.html`, `booking.html`, `appointment-storage.js`, and `confirmation.html`; updated the plan, README, and pricing research. Requests store the selected service names, preferred date/time, status, and request ID in same-browser localStorage. Name, email, phone, and sensitive notes are not saved.
+
+| Check | Expected result | Status |
+|---|---|---|
+| Inclusive menu | Technique-based categories include the services listed above without race/gender segregation. | Implemented; published check pending |
+| Add/remove services | Add/remove controls work up to five; each selected service's sample price appears. | Implemented; browser check pending |
+| Multiple-service confirmation | Fictional request with 2+ services lists each selection, shared date/time, and Pending Approval. | Browser check pending |
+| Reload and compatibility | Same-browser reload restores the request; older one-service records still display. | Browser check pending |
+| Keyboard and phone | Task can be completed by keyboard and on a phone viewport without clipping/overflow. | Browser check pending |
+| Real peer retry | Student outside the team tries without coaching, records any sticking point, and repeats after the change. | Pending; do not claim Review 4 complete until recorded |
+
+Use fictional information only. Record the published URL/commit, device/browser, actual observations, and peer's retry before marking the issue complete. No automated test or human peer result is claimed in this record.

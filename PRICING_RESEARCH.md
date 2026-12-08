@@ -16,6 +16,9 @@ I compared the public booking menus of Newark businesses for services with the c
 | [Arch Theory on GlossGenius](https://archtheory.glossgenius.com/services) | Brow shape $30; brow shape and tint $60. | Brow shaping and tint reference points. |
 | [Bella Nail Lounge and Beauty Bar on Setmore](https://bellanaillounge.setmore.com/) | Express manicure $30; gel manicure $40 without soak / $50 with soak for a new client; express pedicure $45; gel pedicure $55. | Newark manicure and pedicure examples; add-ons and soak-off change the price. |
 | [Ani's Beauty Salon on GlossGenius](https://anibeautysalon.glossgenius.com/services) | Natural makeup $60+; soft glam $70+; glam $80+; birthday makeup $90+. | Makeup service examples with different looks and durations. |
+| [Visions Barber Shop on Goldie](https://book.heygoldie.com/Visions-Barber-Salon) | Haircut $30+; haircut and beard grooming $35+; cornrows $75+; box braids $85+; two-strand twists $90+; loc retwist $100+. | Newark references for cuts/grooming and braid, twist, and loc services. |
+| [Magic Fingaz on Square](https://square.site/book/ZMABAB0CKD60H/magic-fingaz-newark-nj) | Partial sew-in $135; closure sew-in $165; ponytail $80; re-twist/style $90. | Newark sew-in, extension, ponytail, and loc-style references. Some prices may vary. |
+| [Dream Beauty Services in Newark](https://hellorevelle.com/salons/dream-beauty-services-newark-nj) | Menu examples include ponytail $55, sew-in weaving $175, braids, twists, cornrows, locs, and haircuts. | Additional service-breadth reference. The profile aggregates menu details and links to the business booking page; inclusions vary by service. |
 
 ## Proposed Morrow sample prices
 
@@ -42,9 +45,17 @@ I compared the public booking menus of Newark businesses for services with the c
 | Natural Makeup | From $50 | Below Ani's $60+ natural makeup listing; included items differ. |
 | Soft Glam Makeup | From $70 | At Ani's $70+ listing's starting point; package details differ. |
 | Special Occasion Makeup | From $90 | Comparable in broad purpose to Ani's $80–$90 glam/birthday listings; duration and included products may differ. |
+| Short or Clipper Cut | From $30 | Matches Visions' $30+ haircut reference; cut type, length, and finish affect the quote. |
+| Haircut & Beard Grooming | From $35 | Matches Visions' combined haircut-and-beard starting price; sample is available to any guest requesting the service. |
+| Braids: Cornrows or Box Braids | Cornrows from $75; box braids from $85 | Matches Visions' separate starting prices; length, design, density, and whether hair is included affect the quote. |
+| Twists or Loc Styling | Two-strand twists from $90; loc retwist from $100 | Matches Visions' two starting prices; length and added styling may change the quote. |
+| Sew-In or Weave Installation | Partial sew-in sample from $135 | Matches Magic Fingaz's partial sew-in listing; method, hair supply, and length affect total cost. |
+| Ponytail Styling | From $50 | At the lower end of local Newark menus ($50–$80 examples); design, prep, length, and hair supply affect price. |
 
 ## Implementation decision
 
-Show every service's sample price or consultation rule on `services.html`. On `booking.html`, show the selected service's sample price immediately after the service selector changes, before the request can be submitted. The displayed note says the price is an example, not a confirmed quote. The request-storage schema remains unchanged: contact name and email are not saved; only the request ID, service, preferred date/time, and pending status are retained locally.
+Show every service's sample price or consultation rule on `services.html`. On `booking.html`, allow up to five selected services and show an individual sample price or consultation rule for each before submission. Do not calculate a package total because service inclusions and starting prices differ. Save the selected service names as an array with the request ID, preferred date/time, and pending status; contact name and email are not saved. The confirmation lists all requested services.
 
-Sources were viewed on December 8, 2026. Prices and menus can change; recheck them before describing these estimates as current business pricing.
+The expanded menu is inclusive by service technique and hair needs, not by race or gender. Consultation is needed to confirm stylist fit, prep, hair supply, and a final price. Figures are classroom estimates, not owner-approved prices or cost/margin-validated rates.
+
+Sources were viewed on December 7, 2026. Prices and menus can change; recheck them before describing these estimates as current business pricing.
