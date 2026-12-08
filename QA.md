@@ -154,3 +154,21 @@ Ask Omari to review and retest the updated appointment form before closing Issue
 | Clara's retest | Reviewer confirms or reports remaining issues | Pending peer retest |
 
 Record date, browser, device/viewport, specific observations, and commit/PR link after performing the tests. Do not convert the expectations above into claimed results without testing.
+
+
+## A/B entry paths — local preview (December 7, 2026)
+
+**Target:** branch `plan-ab-checkpoint`, served locally at `http://127.0.0.1:8000/`. These results are local preview checks, not published-site or outside-team user results.
+
+| Check | Observed result | Status |
+|---|---|---|
+| Comparison hub | Both version links and the shared Maya task prompt were visible. | Passed |
+| Version A service-first path | A opened the services menu at Facials. “Glow Facial — 30 Minutes,” $50, and its request link were visible. The request link opened the shared form with Glow Facial selected. | Passed |
+| Version B quick-book path | B displayed the same task, $50 sample price, demo disclaimer, and direct request link. The link opened the shared form with Glow Facial selected. | Passed |
+| Keyboard start | One Tab from the page focused the Morrow home link before the comparison link. Full keyboard-only task completion and button activation were not checked. | Partial |
+| Phone viewport | At 375 × 812 CSS px, the Version B title and task text wrapped in the visible viewport. A full-page overflow, landscape, physical-phone, and booking-form check remain to be done. | Partial |
+| Team member device check | Omari reports checking the keyboard and phone requirements on a laptop and personal phone and says both work. Browser, OS, viewport, and specific controls were not recorded, so this is teammate-reported and not independently reproduced here. | Reported |
+| Storage and confirmation | No request was submitted in this preview, so localStorage reload and confirmation behavior were not retested in this pass. | Not run |
+| Outside-team comparison | No student outside the team has yet attempted both paths. | Pending |
+
+Use fictional data only for any later submission. Existing form behavior says names and email are not stored; localStorage saves the request ID, service, preferred date/time, and pending status. A saved request can be found by reloading its confirmation URL in the same browser while that browser's storage remains available.

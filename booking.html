@@ -345,12 +345,22 @@
 
   <script>
     const form = document.getElementById("bookingForm");
+    const serviceSelect = document.getElementById("service");
     const dateInput = document.getElementById("date");
     const timeInput = document.getElementById("time");
     const nameInput = document.getElementById("name");
     const errorMessage = document.getElementById("error");
 
     const BOOKING_WINDOW_DAYS = 90;
+
+    // Carry a service selection from the service-first and quick-book entry paths.
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+    if (requestedService) {
+      const matchingOption = Array.from(serviceSelect.options).find(
+        option => option.value === requestedService || option.textContent.trim() === requestedService
+      );
+      if (matchingOption) serviceSelect.value = matchingOption.value || matchingOption.textContent.trim();
+    }
 
     // Return a local calendar date in YYYY-MM-DD format.
     function todayLocal(daysAhead = 0) {
