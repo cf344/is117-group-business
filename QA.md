@@ -185,4 +185,14 @@ Use fictional data only for any later submission. Existing form behavior says na
 
 **Version choice:** Omari chooses Version A because it begins with a broader service menu and helps a budget-conscious visitor compare sample prices before requesting. Both versions had similar reported ease/time, so this is an audience-fit decision rather than a measured performance win.
 
-**Retest:** Pending. Ask the same participant to repeat Version A after the pricing change and confirm the price is visible in both the service menu and request form. Record the retry before claiming that the improvement was verified. The reported comparison details and Omari's separate keyboard/phone check are teammate-reported, not independently reproduced here.
+**Retest:** A follow-up was reported by Omari: the participant found Maya's listing easily and reported no confusion, but said the price should show during the appointment request. The booking form has a selected-service price summary; the report does not establish whether it failed to appear, was overlooked, or needs stronger placement. Investigate on the published page and ask the participant to retry after any needed change. Browser/device/date and other test details were not supplied. Omari's keyboard/phone check is separately teammate-reported, not independently reproduced here.
+
+## Final Version follow-up — service-first path
+
+**Selected experience:** The former Version A service-first path is now the Final Version and default customer experience. Version B is retained only as the course comparison prototype unless Professor Williams directs otherwise.
+
+**Participant report (reported by Omari; test date/device/browser not supplied):** The participant easily found Maya's service listing and reported no confusion. They said the price should show during the appointment request.
+
+**Decision:** Keep the price-visibility feedback open for investigation. The published booking-form source includes a selected-service summary intended to show the sample price before submission. The participant's comment means we need to verify the live flow and discover whether the price was absent, overlooked, or not prominent enough; do not claim the issue is resolved based only on code inspection.
+
+**Retest steps:** Open the Final Version; browse to Maya's 30-minute facial; follow its request link; verify the facial is selected and the sample price is immediately visible near the service control; ask the same participant to complete the request without coaching and explain the price/status. Use fictional details only. Record date, browser/device, what the participant saw, any hesitation, result, and commit/PR. If the price is not noticed, improve its placement/wording and ask the participant to retry. No name or personal contact data is needed.

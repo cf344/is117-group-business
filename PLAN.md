@@ -9,7 +9,7 @@
 
 **Updated:** December 8, 2026
 
-**Status:** A/B entry pages are live on GitHub Pages after [PR #10](https://github.com/cf344/is117-group-business/pull/10). Omari chose Version A after one participant reported both paths were easy and took about 30 seconds each. This report lacks tester/device details; the pricing update is implemented on branch `peer-feedback-pricing`, and a retry after that change remains pending. Clara's Issue #7 retry is also unconfirmed.
+**Status:** A/B entry pages are live on GitHub Pages after [PR #10](https://github.com/cf344/is117-group-business/pull/10), and the service pricing and booking price summary are merged in [PR #11](https://github.com/cf344/is117-group-business/pull/11). The team selected the service-first path as the **Final Version** and default customer experience. Version B remains available only as the A/B comparison prototype unless Professor Williams asks otherwise. In a follow-up report, the participant found Maya's service listing easily with no confusion, but said the price should show during the appointment request. The form already contains a selected-service price summary; confirm why the participant did not see it and retest after any visibility change. Tester/date/device details remain incomplete. Clara's Issue #7 retry is also unconfirmed.
 
 ## 1. Project Goal
 
@@ -326,27 +326,30 @@ Request a preferred beauty service for a future date and time, then locate the a
 
 ### Clickable GitHub Pages routes
 
-- [A/B comparison hub](https://cf344.github.io/is117-group-business/ab-test.html) — identical customer task and links to both versions.
-- [Version A — service first](https://cf344.github.io/is117-group-business/version-a.html) — opens the service menu before the request form.
-- [Version B — quick book](https://cf344.github.io/is117-group-business/version-b.html) — displays the same sample price and opens the request form with the facial preselected.
+- [Final Version — service first](https://cf344.github.io/is117-group-business/version-a.html) — selected default path; opens the service menu before the request form.
+- [Services and prices](https://cf344.github.io/is117-group-business/services.html) — main customer flow for browsing and requesting a service.
+- [A/B comparison hub](https://cf344.github.io/is117-group-business/ab-test.html) — class comparison record; Version B is retained here as a comparison prototype.
+- [Version B comparison prototype](https://cf344.github.io/is117-group-business/version-b.html) — quick-book path retained for course evidence, not the default customer experience.
 
-The shared booking form, confirmation page, local storage, visual identity, and pending-approval notice keep the task outcome consistent. Version A adds price discovery in the full menu; Version B puts that one price beside the direct action. These are small prototype paths, not two different booking systems.
+The shared booking form, confirmation page, local storage, visual identity, and pending-approval notice keep the task outcome consistent. The Final Version adds price discovery in the full menu; the comparison prototype puts that one price beside the direct action. These are small prototype paths, not two different booking systems.
 
 ### Participant feedback, selection, and revision
 
 Omari reports that one participant could complete the task in both paths easily, taking about 30 seconds in each. The participant's only suggestions were to show prices for the other services and show the selected service's price while filling out the appointment request. The report did not include the participant's name, team status, test order/device, or a task-back explanation; confirm those details before claiming the outside-team checkpoint is fully documented.
 
-**Selected path:** Omari chooses Version A. Both paths had similar reported completion time and ease, so there is no evidence that A outperformed B. A is the better fit for the chosen launch direction because Maya can inspect a fuller service menu and compare sample prices before requesting.
+**Selected path:** Omari chooses the service-first path (formerly Version A) as the **Final Version** and default customer experience. Both paths had similar reported completion time and ease, so there is no evidence that A outperformed B. The participant's follow-up says Maya's listing was easy to find with no confusion. The service-first path fits the chosen direction because Maya can inspect the full menu and compare sample prices before requesting. Version B remains available only for the required comparison unless Professor Williams directs otherwise.
 
 **Feedback decision:** Accepted. The service menu now gives proposed sample prices for each listed service or explains when a consultation is needed. The shared request form displays the selected service's sample price before submission. Price examples are based on a small comparison of local Newark menus, are clearly labeled as educational examples, and have not been checked against operating costs or margins. Source notes and the price rationale are in [PRICING_RESEARCH.md](PRICING_RESEARCH.md).
 
-**Retest:** Ask the same participant to repeat the selected Version A task and confirm that they can see the price in the service menu and again on the request form. Record the result before claiming the price-discovery improvement was verified.
+**Follow-up result (reported by Omari):** The participant found Maya's listing easily and reported no confusion. They again said the price should appear during the appointment request. The current booking form contains a selected-service sample-price summary, so the report does not establish whether it was absent, overlooked, or insufficiently prominent. This price-visibility concern remains open for investigation and another retry.
+
+**Next check:** Reproduce the Final Version path on the published site with a fictional request. Verify that the service is preselected and its sample price is visible beside the service choice before submission. Ask the same participant to repeat the request after any needed adjustment. Record browser/device/date and whether the participant noticed and understood the example price. Do not mark the concern resolved until the participant confirms.
 
 ### Outside-team task script and observation record
 
 Give the participant this same prompt in both versions: “You are Maya, an NJIT student with a limited budget. Find the 30-minute facial's sample price and request it for a future date and a preferred time. Tell me when you believe you are finished.” Ask them first to explain Maya's goal and what the final screen should show. Do not point to controls or coach them. Use fictional contact data.
 
-Record version order, date, device/browser, completion, elapsed time, navigation steps, wrong turns or questions, whether they understood the sample price and pending status, and their preference with reason. Avoid collecting personal contact information. A one-person report exists, but its missing details and outside-team status need follow-up; retest Version A after the pricing change.
+Record version order, date, device/browser, completion, elapsed time, navigation steps, wrong turns or questions, whether they understood the sample price and pending status, and their preference with reason. Avoid collecting personal contact information. A one-person report exists, but its missing details and outside-team status need follow-up; investigate and retest the Final Version price visibility under [Issue #12](https://github.com/cf344/is117-group-business/issues/12).
 
 **Measure:** whether the participant completes the request correctly in each version; use a phone stopwatch to record elapsed time. This one-person comparison is formative and does not establish a general customer preference.
 
@@ -359,7 +362,7 @@ Record version order, date, device/browser, completion, elapsed time, navigation
 | Request data | Add a notes field to make the form more personal. | Declined. It is outside the task and would collect extra information. Keep name/email fictional and unsaved; store only request ID, service, preferred date/time, and pending status locally. |
 | Service-price feedback | Fill every unlabeled service price with a firm quote. | Accepted with limits. Add proposed sample starting prices informed by local menus, keep consultation-dependent work unquoted, label all amounts as classroom examples, show the selected service's amount before submission, and document that costs/margins are unverified. |
 
-This AI-assisted review and the revisions were read and revised by the team. AI did not provide participant results or choose the launch path; Omari selected A based on the reported comparison and audience fit.
+This AI-assisted review and the revisions were read and revised by the team. AI did not provide participant results or choose the launch path; Omari selected the service-first path based on the reported comparison and audience fit.
 
 ## 12. Project Milestones
 
